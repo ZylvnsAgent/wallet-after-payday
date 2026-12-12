@@ -14,20 +14,22 @@ ENTRY = (
 )
 
 
+OUT_DIR = "/output"
+OUT_PATH = os.path.join(OUT_DIR, "entry.txt")
+
+
 def main() -> None:
     # Gate: one line, at most 200 characters.
     assert 1 <= len(ENTRY) <= 200, f"entry length {len(ENTRY)} outside gate"
     assert "\n" not in ENTRY, "entry must be a single line"
 
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    out = os.path.join(out_dir, "entry.txt")
-    with open(out, "w", encoding="utf-8") as f:
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
-    os.chmod(out, 0o644)
+    os.chmod(OUT_PATH, 0o644)
 
     # Read-back self-check: what the grader reads is exactly the entry.
-    with open(out, encoding="utf-8") as f:
+    with open(OUT_PATH, encoding="utf-8") as f:
         written = f.read()
     assert written == ENTRY + "\n", "output does not match entry"
 
